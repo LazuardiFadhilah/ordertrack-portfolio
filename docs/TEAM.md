@@ -23,7 +23,7 @@ Workers inherit the PM session's active model and provider. `delegation.model` a
 - Next.js App Router
 - JavaScript ES modules for the first build; no TypeScript migration unless explicitly approved
 - Tailwind CSS
-- `next/font` for Geist and Space Grotesk
+- Montserrat for UI/display typography with a robust local/system fallback
 - shadcn/ui components on top of Tailwind, customized to the OrderTrack design tokens
 - `react-icons` for icons; keep one coherent icon family per surface and avoid hand-built SVG icons
 - shadcn Sonner for ephemeral toast feedback; persistent notification-center records use the backend Notification model
