@@ -104,6 +104,22 @@ PM → task card → BE → FE → QA → (PASS) → DevOps
 - Deploy ke Vercel, dokumentasikan env vars yang dibutuhkan (nama saja, bukan nilainya) di `docs/ENV.md`, update `docs/CHANGELOG.md`.
 - Dilarang: deploy/merge kalau QA FAIL, force push, ubah kode aplikasi (kembalikan ke BE/FE).
 
+## 3b. Bundle Skill per Role (wajib dibaca sebelum mulai kerja)
+
+Satu role = satu bundle. Baca bundle milikmu sebelum menyentuh kode; jangan memasang pak skill lain yang tumpang tindih.
+
+| Role | Bundle |
+|---|---|
+| FE | `agentic-team/references/frontend-design-quality.md` |
+| BE | `agentic-team/references/backend-api-quality.md` |
+| QA | `agentic-team/references/qa-verification.md` |
+| DevOps | `agentic-team/references/devops-delivery.md` |
+
+- BE: kontrak + error envelope, validasi di boundary, authz per resource, embed vs reference, index mengikuti query (ESR), tanpa array tak terbatas.
+- QA: satu verdict per slice, bukti per state, verifikasi DOM/ARIA bukan cuma screenshot, `401` vs `403` diuji terpisah, audit otomatis bukan vonis conformance.
+- DevOps: pipeline dari lockfile, permission minimal, action di-pin, secret hanya nama + status set/missing, merge `main` hanya setelah QA PASS + approval.
+- Bundle ini ringkasan, bukan pengganti `SPEC.md` dan `docs/API.md`. Kalau bundle bertentangan dengan kontrak proyek, kontrak menang — lapor ke PM.
+
 ## 4. Konvensi Kode
 - JavaScript/ES modules, async/await, tanpa callback bersarang.
 - Nama file dan folder konsisten: `camelCase` untuk file JS, `PascalCase` untuk komponen React.
