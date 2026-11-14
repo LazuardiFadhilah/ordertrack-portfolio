@@ -21,3 +21,6 @@ coverage/
 # Editor files
 .vscode/
 .idea/
+
+# Git worktrees live under the project center
+.worktrees/
