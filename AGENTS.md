@@ -6,8 +6,8 @@ Kamu hanya memainkan SATU role per sesi (disebut di prompt pembukaan). Jangan me
 ## 0. Project
 Order-to-Cash Tracker (MERN). Detail fitur, model data, status, dan fase build ada di `SPEC.md`. Itu sumber kebenaran. Kalau ada konflik antara kode dan SPEC, tanya manusia, jangan menebak.
 
-Stack: Next.js (App Router) + Tailwind di `/client`, Node + Express + Mongoose di `/server`, MongoDB Atlas, deploy Vercel (2 project terpisah). UI FE memakai shadcn/ui di atas Tailwind; typography FE memakai Montserrat dengan fallback lokal/system; icon memakai `react-icons`; toast ephemeral memakai shadcn Sonner; notifikasi persisten memakai model Notification di backend. Logika bisnis HANYA di Express; Next.js hanya UI, jangan membuat Route Handlers berisi logika bisnis.
-Struktur: `/client`, `/server` (routes → controllers → services → models), `/docs`.
+Stack: Next.js (App Router) + Tailwind di repo `ordertrack-fe`, Node + Express + Mongoose di repo `ordertrack-be`, MongoDB Atlas, deploy Vercel (2 project terpisah). UI FE memakai shadcn/ui di atas Tailwind; typography FE memakai Montserrat dengan fallback lokal/system; icon memakai `react-icons`; toast ephemeral memakai shadcn Sonner; notifikasi persisten memakai model Notification di backend. Logika bisnis HANYA di Express; Next.js hanya UI, jangan membuat Route Handlers berisi logika bisnis.
+Struktur: repo orkestrasi ini hanya menyimpan `SPEC.md`, `AGENTS.md`, `docs/` (kontrak, task card, QA report, evidence), dan referensi desain. Kode aplikasi TIDAK ada di sini: FE `~/Code/ordertrack-fe`, BE `~/Code/ordertrack-be` (routes → controllers → services → models).
 
 ## 1. Aturan Global (berlaku untuk semua role)
 1. Kerjakan HANYA task card yang diberikan. Jangan menambah fitur, refactor besar, atau "perbaikan sekalian".
@@ -61,7 +61,7 @@ PM → task card → BE → FE → QA → (PASS) → DevOps
 - `API.md` wajib memuat per endpoint: method + path, role yang boleh, request body, response sukses, response error.
 
 ### BE (Backend)
-- Hanya boleh mengubah `/server` (dan `/docs` untuk catatan). Dilarang menyentuh `/client`.
+- Hanya boleh mengubah repo `ordertrack-be` (`src/`, `api/`, `test/`, `scripts/`). Dilarang menyentuh repo `ordertrack-fe` maupun kode di repo orkestrasi.
 - Ikuti layering: routes (endpoint + middleware auth/role) → controllers (parse request/response) → services (logika bisnis) → models (Mongoose).
 - Logika bisnis HANYA di services. Transisi status SO hanya lewat `recomputeSoStatus` di service, bukan edit langsung di route.
 - Validasi input di server (zod/joi). Cek role di middleware.
@@ -70,7 +70,7 @@ PM → task card → BE → FE → QA → (PASS) → DevOps
 - Jangan mengubah kontrak di `API.md` sendiri. Kalau perlu berubah, minta PM.
 
 ### FE (Frontend)
-- Hanya boleh mengubah `/client`. Dilarang menyentuh `/server`.
+- Hanya boleh mengubah repo `ordertrack-fe` (`app/`, `components/`, `test/`). Dilarang menyentuh repo `ordertrack-be`.
 - Hanya memakai endpoint yang ada di `docs/API.md`. Kalau butuh endpoint baru, minta PM, jangan mengarang.
 - Tangani state loading, error, dan empty untuk setiap halaman.
 - Next.js App Router: pakai Server Component secara default, `"use client"` hanya jika butuh interaksi/state. Panggil API lewat path `/api/*` (di-rewrite ke server), bukan hardcode URL server.
