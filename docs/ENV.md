@@ -1,73 +1,69 @@
-# Environment and deployment baseline
+# Environment and deployment
 
-This project uses two Vercel projects. The client project is rooted at `/client`; the server project is rooted at `/server` and serves the serverless entry at `/server/api/index.js`.
+Two repos, two Vercel projects. Nothing is deployed from this orchestration repo.
 
-Environment files contain names only. Put values in local untracked `.env` files or in the matching Vercel project settings. Never commit those values.
+| App | Repo | Production URL |
+|---|---|---|
+| FE | `~/Code/ordertrack-fe` (`origin` GitHub) | https://ordertrack-fe.vercel.app |
+| BE | `~/Code/ordertrack-be` (`origin` GitHub) | https://ordertrack-be.vercel.app |
+
+The browser only talks to the FE origin. `next.config.mjs` rewrites `/api/*` to `API_SERVER_URL`, so auth cookies stay first-party (`SameSite=Lax` works, no CORS middleware needed).
+
+Environment files contain names only in git. Values live in local untracked `.env` files and in the matching Vercel project settings. Never commit values.
 
 ## Environment variable ownership
 
 | Variable | Owner | Scope | Vercel project | Purpose |
 |---|---|---|---|---|
-| `API_SERVER_URL` | FE / DevOps | Client build configuration; server-side only | Client | Destination for the Next.js `/api/*` rewrite. Do not prefix with `NEXT_PUBLIC_`; browser code uses same-origin `/api/*`. |
-| `MONGODB_URI` | BE / DevOps | Server runtime secret | Server | MongoDB Atlas connection string. |
-| `JWT_SECRET` | BE / DevOps | Server runtime secret | Server | JWT signing secret. |
-| `JWT_EXPIRES_IN` | BE | Server runtime configuration | Server | JWT lifetime configuration. |
-| `AUTH_COOKIE_NAME` | BE | Server runtime configuration | Server | Name of the httpOnly authentication cookie. |
-| `AUTH_COOKIE_SECURE` | BE / DevOps | Server runtime configuration | Server | Secure-cookie behavior by environment. |
-| `CORS_ORIGIN` | BE / DevOps | Server runtime configuration | Server | Allowed origin for direct API access. |
-| `PORT` | BE | Local server runtime only | Server (local only) | Local HTTP listener port; Vercel supplies the serverless runtime. |
-| `STORAGE_PROVIDER` | BE / DevOps | Future server runtime configuration | Server (future) | Storage provider selector; storage is out of scope for this baseline. |
-| `STORAGE_BUCKET` | BE / DevOps | Future server runtime configuration | Server (future) | Storage bucket or container name. |
-| `STORAGE_REGION` | BE / DevOps | Future server runtime configuration | Server (future) | Storage region when required by the selected provider. |
-| `STORAGE_ENDPOINT` | BE / DevOps | Future server runtime configuration | Server (future) | Storage API endpoint when required by the selected provider. |
-| `STORAGE_ACCESS_KEY_ID` | BE / DevOps | Future server runtime secret | Server (future) | Storage access identifier. |
-| `STORAGE_SECRET_ACCESS_KEY` | BE / DevOps | Future server runtime secret | Server (future) | Storage access secret. |
-| `CRON_SECRET` | BE / DevOps | Future server runtime secret | Server (future) | Secret for the future `/api/cron/reminders` protection. |
+| `API_SERVER_URL` | FE / DevOps | Build-time, server-side only | FE | Destination of the Next.js `/api/*` rewrite. Never prefix with `NEXT_PUBLIC_`. |
+| `MONGODB_URI` | BE / DevOps | Runtime secret | BE | MongoDB Atlas connection string. |
+| `JWT_SECRET` | BE / DevOps | Runtime secret | BE | JWT signing secret. Empty locally until generated; production has its own value. |
+| `JWT_EXPIRES_IN` | BE | Runtime config | BE | JWT lifetime; defaults to `1h` when empty. |
+| `AUTH_COOKIE_NAME` | BE | Runtime config | BE | Auth cookie name; defaults to `ordertrack_session` when empty. |
+| `AUTH_COOKIE_SECURE` | BE / DevOps | Runtime config | BE | `true` in production (HTTPS). |
+| `CORS_ORIGIN` | BE / DevOps | Runtime config | BE | Reserved; unused while the FE proxies `/api`. |
+| `PORT` | BE | Local only | — | Local listener port. Vercel supplies the serverless runtime. |
+| `SEED_PASSWORD` | BE / DevOps | Local only, never deployed | — | Shared password for dummy users created by `npm run seed:users`. |
+| `STORAGE_*` | BE / DevOps | Future runtime secret | BE (future) | Reserved for phase upload dokumen. |
+| `CRON_SECRET` | BE / DevOps | Future runtime secret | BE (future) | Reserved for `/api/cron/reminders`. |
 
-The current baseline does not configure storage or Cron. Their variable names are reserved so later phases use a documented server-side namespace.
+Reserved names exist so later phases use a documented server-side namespace. The baseline configures no storage and no cron.
 
-## Vercel project setup
+## Project settings
 
-### Client project
+### FE project (`ordertrack-fe`)
 
-- Root Directory: `/client`
+- Root Directory: repo root
 - Framework preset: Next.js
-- Install Command: `npm install`
-- Build Command: `npm run build`
-- Output: Next.js default output
-- Local start check: `npm start`
-- No `client/vercel.json` is required; the Next.js preset supplies the default build and routing behavior.
+- Build: `npm run build`; local check `npm run check && npm test`
+- `API_SERVER_URL=https://ordertrack-be.vercel.app` (Production)
 
-`API_SERVER_URL` is consumed by the client project's `next.config.mjs` rewrite configuration. It is not a browser-exposed variable. The client calls the API through same-origin `/api/*` paths as required by `SPEC.md`.
+### BE project (`ordertrack-be`)
 
-### Server project
+- Root Directory: repo root
+- Framework preset: Other (Node function)
+- Serverless entry: `api/index.js` — wraps the Express app and opens the Atlas connection before routing; returns `503` when the database is unreachable
+- `vercel.json` routes every path to `api/index.js`
+- Local server: `npm start` (Express listener, no serverless wrapper)
 
-- Root Directory: `/server`
-- Framework preset: Other
-- Install Command: `npm install`
-- Build Command: `npm run check`
-- Local start check: `npm start`
-- Serverless entry: `/server/api/index.js`
-- Vercel does not run the local `npm start` process; it invokes the function generated from `api/index.js`.
-
-`server/vercel.json` routes requests to `api/index.js` and uses the Vercel Node runtime. The server scaffold must provide the documented `check` and `start` scripts; no compile step is required for the JavaScript serverless entry.
-
-## Local checks
-
-Run package commands from each project root:
+## Deploy
 
 ```text
-cd client
-npm install
-npm run build
-npm start
+cd ~/Code/ordertrack-be && vercel --prod --yes
+cd ~/Code/ordertrack-fe && vercel --prod --yes
 ```
+
+Deploy BE first when the FE rewrite target changes; `API_SERVER_URL` is read at build time.
+
+## Seed dummy users (Atlas)
 
 ```text
-cd server
-npm install
-npm run check
-npm start
+cd ~/Code/ordertrack-be
+npm run seed:users        # node --env-file=.env scripts/seed-users.js
 ```
 
-The client and server use separate dependency installs and separate Vercel projects. No production deployment is part of this baseline. The client config is `client/next.config.mjs`; no duplicate `next.config.js` is kept.
+Creates one user per role (`SALES`, `PURCHASING`, `GA`, `AR`, `AP`, `ADMIN`) with emails `<role>@example.test`, all sharing `SEED_PASSWORD`. Idempotent: it deletes those six emails and re-inserts. Never run inside test/build commands.
+
+## Atlas network access
+
+Vercel functions connect from arbitrary egress IPs, so the Atlas access list must allow them (currently open). If login returns `500` with `[db] connection failed` in `vercel logs`, the access list is the first thing to check.
