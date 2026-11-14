@@ -1,6 +1,6 @@
 # TASK-005 — Phase 1 verification
 
-Status: `BLOCKED — waits for TASK-002, TASK-003, and TASK-004`
+Status: `QA_PASS`
 Owner: `QA`
 Branch: `test/TASK-005-phase1-qa`
 Allowed files: `/docs/QA-REPORT-001.md` and test evidence files only
