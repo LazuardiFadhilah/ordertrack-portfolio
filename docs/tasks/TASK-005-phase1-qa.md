@@ -1,8 +1,8 @@
 # TASK-005 — Phase 1 verification
 
-Status: `QA_PASS`
+Status: `MERGED`
 Owner: `QA`
-Branch: `test/TASK-005-phase1-qa`
+Branch: `test/TASK-005-phase1-rerun`
 Allowed files: `/docs/QA-REPORT-001.md` and test evidence files only
 
 ## Scope

@@ -1,6 +1,6 @@
 # TASK-004 — Deployment and environment baseline
 
-Status: `QA_PASS`
+Status: `MERGED`
 Owner: `DevOps`
 Branch: `feat/TASK-004-deployment-baseline`
 Allowed files: `/.gitignore`, `/client/.env.example`, `/server/.env.example`, `/docs/ENV.md`, `/docs/CHANGELOG.md`, and deployment configuration explicitly approved by PM

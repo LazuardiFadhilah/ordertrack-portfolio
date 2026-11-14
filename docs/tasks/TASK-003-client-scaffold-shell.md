@@ -1,6 +1,6 @@
 # TASK-003 — Client scaffold and visual shell
 
-Status: `QA_PASS`
+Status: `MERGED`
 Owner: `FE`
 Branch: `feat/TASK-003-client-scaffold-shell`
 Depends on: `TASK-001` approved
