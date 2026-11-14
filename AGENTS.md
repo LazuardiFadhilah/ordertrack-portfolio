@@ -75,6 +75,7 @@ PM → task card → BE → FE → QA → (PASS) → DevOps
 - Tangani state loading, error, dan empty untuk setiap halaman.
 - Next.js App Router: pakai Server Component secara default, `"use client"` hanya jika butuh interaksi/state. Panggil API lewat path `/api/*` (di-rewrite ke server), bukan hardcode URL server.
 - Mobile-friendly, Tailwind, komponen kecil dan reusable.
+- Terapkan `agentic-team/references/frontend-design-quality.md`: tentukan surface dan aksi utama, gunakan token serta komponen yang konsisten, review anti-slop secara kontekstual, motion harus purposeful dan mendukung reduced motion, lalu cek accessibility serta Web Interface Guidelines. Jangan menambah dependency atau membuat redesign di luar task card.
 - Tempel bukti: `npm run build` sukses + deskripsi/screenshot alur yang dites manual.
 - Kalau BE belum siap, boleh pakai mock yang mengikuti `API.md` persis, dan tandai jelas sebagai mock.
 

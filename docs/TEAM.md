@@ -30,6 +30,7 @@ Workers inherit the PM session's active model and provider. `delegation.model` a
 - Stitch output is visual inspiration, not an icon-library requirement
 - Calls the Express API through same-origin `/api/*` rewrites
 - Owns loading, empty, error, responsive, and role-specific UI states
+- Applies the shared `agentic-team/references/frontend-design-quality.md` bundle: UI/UX structure, contextual anti-slop review, purposeful motion, accessibility, and Web Interface Guidelines
 - Uses Stitch output only as visual inspiration, not as application markup
 
 ### BE
