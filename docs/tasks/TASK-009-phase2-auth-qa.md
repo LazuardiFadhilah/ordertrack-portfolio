@@ -1,6 +1,6 @@
 # TASK-009 — Phase 2 authentication QA
 
-Status: `TODO`
+Status: `IN_PROGRESS`
 Role: QA
 Repository: assembled Phase 2 integration workspace
 Branch: `test/TASK-009-phase2-auth`

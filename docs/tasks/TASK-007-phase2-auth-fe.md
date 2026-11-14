@@ -1,6 +1,6 @@
 # TASK-007 — Phase 2 frontend authentication
 
-Status: `IN_PROGRESS`
+Status: `READY_FOR_QA`
 Role: FE
 Repository: `/Users/lazuardifadhilah/Code/ordertrack-fe`
 Branch: `feat/TASK-007-auth-fe`
