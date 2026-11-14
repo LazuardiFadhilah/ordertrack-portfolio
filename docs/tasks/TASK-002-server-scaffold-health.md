@@ -1,6 +1,6 @@
 # TASK-002 — Server scaffold and health endpoint
 
-Status: `TODO`
+Status: `QA_PASS`
 Owner: `BE`
 Branch: `feat/TASK-002-server-scaffold-health`
 Depends on: `TASK-001` approved
