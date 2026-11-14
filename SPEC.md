@@ -17,7 +17,7 @@ Semua data pakai DUMMY. Jangan pakai nama perusahaan/customer/vendor asli.
 - File storage: Vercel Blob ATAU Cloudinary. Upload langsung dari browser (signed/client upload) karena limit body function ~4.5MB.
 - Auth: JWT (httpOnly cookie) + bcrypt.
 - Cron: Vercel Cron untuk reminder status mandek (cek limit free tier).
-- Email: TIDAK di MVP. Fase 2 pakai Resend.
+- Email: di luar MVP. Auth pakai password manual (user dibuat lewat seed/admin). Kalau nanti butuh kirim email, pakai Resend.
 - Skip: RabbitMQ/Kafka, payment gateway.
 
 ## 3. Role & Hak Akses
