@@ -1,9 +1,9 @@
 # TASK-003 — Client scaffold and visual shell
 
-Status: `TODO`
+Status: `READY_FOR_QA`
 Owner: `FE`
 Branch: `feat/TASK-003-client-scaffold-shell`
-Depends on: `TASK-001` contract approval
+Depends on: `TASK-001` approved
 Allowed files: `/client/**`
 
 ## Scope

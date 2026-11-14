@@ -1,6 +1,6 @@
 # API Contract — OrderTrack
 
-Status: **DRAFT — human review required before implementation**
+Status: **APPROVED — Gate 1 approved by human**
 Version: `0.1.0`
 Base path: `/api`
 

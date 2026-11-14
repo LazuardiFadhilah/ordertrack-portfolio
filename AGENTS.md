@@ -29,7 +29,7 @@ Struktur: `/client`, `/server` (routes → controllers → services → models),
 - Satu PR/task idealnya di bawah ~400 baris diff. Kalau task membengkak melewati itu, berhenti dan minta PM memecah task card.
 - Format commit: `tipe(scope): ringkas [TASK-XXX]` dengan tipe `feat`, `fix`, `refactor`, `docs`, `test`, `chore`.
 - Jangan commit file hasil build, `node_modules`, `.env`, atau file besar tak perlu.
-- Hanya DevOps yang boleh merge ke `main`, dan hanya setelah QA PASS + persetujuan manusia.
+- PM merakit dan memverifikasi `integration/<task>`; hanya DevOps yang boleh merge integration branch ke `main`, dan hanya setelah QA PASS + persetujuan manusia.
 
 ## 2. Alur & Handoff (komunikasi lewat file, bukan chat)
 

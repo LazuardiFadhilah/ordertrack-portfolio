@@ -1,6 +1,6 @@
 # Agent Team Operating Model
 
-Status: role and stack decisions. No worker has been spawned yet.
+Status: approved operating model. Phase 1 workers have been spawned; QA remains gated on integration.
 
 ## Fixed roster
 
@@ -67,12 +67,12 @@ Workers inherit the PM session's active model and provider. `delegation.model` a
 ## Spawn and merge gates
 
 1. PM reads `SPEC.md`, `AGENTS.md`, and the Stitch design reference.
-2. PM writes and gets human approval for `docs/API.md` and task cards.
+2. PM writes `docs/API.md` and task cards; human approves them.
 3. BE and FE may run in parallel only after the contract is stable and their file scopes do not overlap.
 4. DevOps runs in parallel only for isolated infrastructure work.
-5. PM verifies each branch with diff review and real commands.
-6. QA runs after the implementation is assembled for the task; QA reports only.
-7. Merge and deploy happen only after QA PASS and human approval.
+5. PM verifies each branch with diff review and real commands, then assembles an `integration/<task>` branch.
+6. QA tests the assembled integration branch and reports only.
+7. After QA PASS and human approval, DevOps merges the integration branch into `main` and deploys when the task requires it.
 
 ## Communication
 

@@ -3,7 +3,7 @@
 Status: `TODO`
 Owner: `BE`
 Branch: `feat/TASK-002-server-scaffold-health`
-Depends on: `TASK-001` contract approval
+Depends on: `TASK-001` approved
 Allowed files: `/server/**`
 
 ## Scope
