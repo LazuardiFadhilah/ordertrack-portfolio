@@ -1,6 +1,6 @@
 # TASK-006 — Phase 2 backend authentication
 
-Status: `READY_FOR_QA`
+Status: `MERGED`
 Role: BE
 Repository: `/Users/lazuardifadhilah/Code/ordertrack-be`
 Branch: `feat/TASK-006-auth-be`

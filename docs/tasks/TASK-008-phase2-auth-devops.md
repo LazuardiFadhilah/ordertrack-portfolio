@@ -1,6 +1,6 @@
 # TASK-008 — Phase 2 authentication environment baseline
 
-Status: `READY_FOR_QA`
+Status: `MERGED`
 Role: DevOps
 Repository: `/Users/lazuardifadhilah/Code/ordertrack-be`
 Branch: `feat/TASK-008-auth-devops`
