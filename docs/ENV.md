@@ -38,7 +38,7 @@ The current baseline does not configure storage or Cron. Their variable names ar
 - Local start check: `npm start`
 - No `client/vercel.json` is required; the Next.js preset supplies the default build and routing behavior.
 
-`API_SERVER_URL` is consumed by the client project's Next.js rewrite configuration. It is not a browser-exposed variable. The client calls the API through same-origin `/api/*` paths as required by `SPEC.md`.
+`API_SERVER_URL` is consumed by the client project's `next.config.mjs` rewrite configuration. It is not a browser-exposed variable. The client calls the API through same-origin `/api/*` paths as required by `SPEC.md`.
 
 ### Server project
 
@@ -70,4 +70,4 @@ npm run check
 npm start
 ```
 
-The client and server use separate dependency installs and separate Vercel projects. No production deployment is part of this baseline.
+The client and server use separate dependency installs and separate Vercel projects. No production deployment is part of this baseline. The client config is `client/next.config.mjs`; no duplicate `next.config.js` is kept.
