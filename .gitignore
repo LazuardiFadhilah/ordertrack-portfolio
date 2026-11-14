@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Next.js / build output
+.next/
+out/
+dist/
+.vercel/
+
+# Logs and local files
+*.log
+.DS_Store
+coverage/
+
+# Editor files
+.vscode/
+.idea/

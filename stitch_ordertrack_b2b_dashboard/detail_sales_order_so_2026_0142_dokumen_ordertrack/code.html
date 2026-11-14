@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary":"#ffffff","primary-fixed-dim":"#c3c0ff","surface-container-highest":"#dae2fd","tertiary-fixed-dim":"#ffb694","primary-fixed":"#e2dfff","primary-container":"#3730a3","on-tertiary-fixed-variant":"#7a3003","outline":"#777584","surface-container-high":"#e2e7ff","outline-variant":"#c8c4d5","on-surface-variant":"#464553","on-error-container":"#93000a","secondary":"#515f74","surface-container-lowest":"#ffffff","inverse-on-surface":"#eef0ff","on-primary-fixed-variant":"#3b35a7","on-background":"#131b2e","secondary-fixed-dim":"#b9c7df","inverse-surface":"#283044","secondary-fixed":"#d5e3fc","surface-container-low":"#f2f3ff","on-primary":"#ffffff","on-secondary-fixed-variant":"#3a485b","tertiary-fixed":"#ffdbcc","background":"#faf8ff","surface-variant":"#dae2fd","on-secondary":"#ffffff","on-primary-fixed":"#0f0069","surface-container":"#eaedff","error":"#ba1a1a","on-error":"#ffffff","on-surface":"#131b2e","tertiary-container":"#752c00","on-primary-container":"#a9a7ff","surface-tint":"#544fc0","secondary-container":"#d5e3fc","on-secondary-fixed":"#0d1c2e","inverse-primary":"#c3c0ff","primary":"#1f108e","surface-dim":"#d2d9f4","on-secondary-container":"#57657a","surface-bright":"#faf8ff","surface":"#faf8ff","tertiary":"#511c00","on-tertiary-container":"#fe9562","on-tertiary-fixed":"#351000","error-container":"#ffdad6"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xl":"2rem","margin":"1.5rem","space-lg":"1.25rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"0.75rem","gutter":"1rem"},fontFamily:{"label-sm":["Geist"],"headline-sm":["Space Grotesk"],"code-num":["Geist"],"body-md":["Geist"],"headline-md":["Space Grotesk"],"display-lg":["Space Grotesk"],"label-md":["Geist"],"body-sm":["Geist"],"body-lg":["Geist"],"headline-lg":["Space Grotesk"]},fontSize:{"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"600"}],"headline-sm":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"code-num":["13px",{"lineHeight":"18px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.03em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"body-lg":["15px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/40 z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-margin flex items-center gap-space-sm border-b border-outline-variant/30"><img alt="OrderTrack Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDjBhug1rG_w6B3e8Rzcb3lVEQoRek2--uXTWb8EyCGEkrMsnTOVnvQgkkscDJNnVl6H512hvixsQGyD3Ny0ciy-1YhnxNUUfLJOpTpn-_jw2xwe2QWEXEzC10O0Mr6-dtyekLJuu0kRk6FJfjAQgJJEsAxHge92dMSOWABShFKBSQCpbyqNrNR0SKos7rXrXFKeDXZ17OV_rOok2lxxIKBOFFrOYmunx1VPSL0lEIi"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">OrderTrack</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Enterprise O2C</span></div></div><nav class="flex flex-col gap-space-xs p-margin" data-active-classes="bg-primary-container text-on-primary font-semibold"><a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="sales-order" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Sales Order</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="quotation" href="#"><span class="material-symbols-outlined text-[18px]">request_quote</span><span class="font-body-md text-body-md">Quotation</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="invoice" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-body-md text-body-md">Invoice</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dokumen" href="#"><span class="material-symbols-outlined text-[18px]">folder</span><span class="font-body-md text-body-md">Dokumen</span></a><a class="flex items-center justify-between px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifikasi" href="#"><div class="flex items-center gap-space-md"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="font-body-md text-body-md">Notifikasi</span></div><span class="bg-error text-on-error font-label-sm text-label-sm px-1.5 py-0.5">3</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Pengaturan</span></a></nav></div><div class="p-margin border-t border-outline-variant/30"><div class="bg-surface-container-low p-space-sm flex items-center justify-between border border-outline-variant/30"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Koneksi Sistem</span><span class="font-body-sm text-body-sm text-on-surface flex items-center gap-1.5"><span class="w-1.5 h-1.5 bg-primary-container inline-block"></span>Terminal Aktif</span></div><span class="font-code-num text-code-num text-on-surface-variant">v2.4.1</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/40 z-40 flex items-center justify-between px-margin"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-1.5 bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container transition-colors" placeholder="Cari no. pesanan, pelanggan, atau invoice..." type="text"/></div></div><div class="flex items-center gap-space-lg"><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-0.5 right-0.5 w-2 h-2 bg-error"></span></button><div class="h-6 w-px bg-outline-variant/40"></div><div class="flex items-center gap-space-md"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATHOTJlQW5R-aRFgGaNM6ZJNJWREjDlZEA0Vw01IGvx4uIl3apdu6QUoqE09dwzxKdph9OKf1fdvFk6n554bz1eSe0LC5-GVxqv1wGuZhToa2iHIT4H41mhQl89PRnuxHOkOmoGttovosaXyDtKFxbo0KOlVftlkdNT0R27MEYa4DppP2fttiZ-C4QRGgsILBE38aHzIAreamgp3A2HVPnlAf8F4GsNOo-14eAiRI"/><div class="flex flex-col text-left"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight font-medium">Siti Rahmawati</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Operations Lead</span></div></div></div></header><main class="relative pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & Quick Context Bar -->
+<div class="px-margin pt-space-lg pb-space-sm flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>Sales Order</span>
+</a>
+<span class="text-outline">/</span>
+<span class="font-code-num text-code-num font-semibold text-on-surface">SO-2026-0142</span>
+<span class="text-outline">/</span>
+<span class="text-primary font-medium">Manajemen Dokumen &amp; BAST</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-surface-container-high text-on-surface font-code-num">
+<span class="w-1.5 h-1.5 bg-primary-container"></span>
+        STATUS ENKRIPSI DOKUMEN: SHA-256 VALID
+      </span>
+<span class="text-on-surface-variant font-code-num">ZONA WAKTU: ASIA/JAKARTA (WIB)</span>
+</div>
+</div>
+<!-- SO Header Card (Monolithic brutalist panel) -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex flex-col xl:flex-row xl:items-start justify-between gap-space-lg">
+<!-- Left: SO Core Identifiers -->
+<div class="flex flex-col gap-space-sm min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold font-headline-lg">
+              SO-2026-0142
+            </h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold tracking-wide">
+<span class="w-2 h-2 bg-primary"></span>
+              DALAM PENGIRIMAN &amp; PARSIAL DITERIMA
+            </span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high text-on-surface-variant font-code-num">
+              TIER-1 SUPPLIER (AUTOMOTIVE)
+            </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-space-lg gap-y-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Pelanggan</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">PT Maju Sejahtera</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Manufaktur Otomotif Komponen</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Ref PO Pelanggan</span>
+<span class="font-code-num text-code-num text-on-surface font-semibold">PO-MS-8812</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Diterbitkan: 18 Okt 2026</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">PIC Operasional</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium">Linda Kusuma</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Commercial Lead</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Total Nilai Pesanan</span>
+<span class="font-code-num text-headline-md text-primary font-bold">Rp 185.000.000</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Termasuk PPN 11% • Net 30D</span>
+</div>
+</div>
+</div>
+<!-- Right: Actions Toolbar -->
+<div class="flex flex-wrap items-center gap-space-xs shrink-0 self-start">
+<button class="px-space-md py-2 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" title="Cetak Proforma">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Cetak Proforma</span>
+</button>
+<button class="px-space-md py-2 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" title="Buat Surat Jalan Baru">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Buat Surat Jalan</span>
+</button>
+<button class="px-space-md py-2 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" title="Unduh Bundel Dokumen">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Unduh PDF</span>
+</button>
+<button class="px-space-md py-2 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5 shadow-sm" title="Buat Faktur Resmi">
+<span class="material-symbols-outlined text-[18px]">add_card</span>
+<span>+ Buat Tagihan</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Horizontal Stepper for Order-to-Cash (O2C) -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest p-space-md shadow-sm overflow-x-auto">
+<div class="flex items-center justify-between min-w-[960px] relative">
+<!-- Connecting Line Background -->
+<div class="absolute left-6 right-6 top-4 h-0.5 bg-surface-container-highest -z-0"></div>
+<!-- Step 1: PO Diterima (Done) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">1. PO Diterima</span>
+<span class="font-code-num text-body-sm text-on-surface-variant">18 Okt</span>
+</div>
+<!-- Step 2: Pengadaan Vendor (Done) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">2. Vendor PO</span>
+<span class="font-code-num text-body-sm text-on-surface-variant">20 Okt</span>
+</div>
+<!-- Step 3: Gudang Inbound (Done) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">3. Inbound QC</span>
+<span class="font-code-num text-body-sm text-on-surface-variant">22 Okt</span>
+</div>
+<!-- Step 4: Permohonan Kirim (Done) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-on-surface">4. Izin Kirim</span>
+<span class="font-code-num text-body-sm text-on-surface-variant">23 Okt</span>
+</div>
+<!-- Step 5: Dalam Kirim (Active) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs ring-4 ring-primary/20 shadow-sm animate-pulse">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">5. Dalam Kirim</span>
+<span class="font-code-num text-body-sm text-primary font-medium">B-9812-UIX</span>
+</div>
+<!-- Step 6: DO Kembali (Partial amber alert) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim text-on-tertiary-fixed flex items-center justify-center font-bold text-xs">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-tertiary">6. DO Kembali</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 bg-tertiary-fixed text-on-tertiary-fixed font-bold">PARSIAL 60%</span>
+</div>
+<!-- Step 7: Ditagih (Ready) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-xs">
+<span>7</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">7. Ditagih</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Draft Siap</span>
+</div>
+<!-- Step 8: Pelanggan Bayar (Termin Net 30D) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-xs">
+<span>8</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">8. Pelanggan Bayar</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Termin 30D</span>
+</div>
+<!-- Step 9: Vendor Dibayar (Pending) -->
+<div class="flex flex-col items-center gap-1 relative z-10 text-center w-28">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-xs">
+<span>9</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">9. Bayar Vendor</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Menunggu DO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Navigation Strip -->
+<div class="px-margin mb-space-md">
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-md shadow-sm">
+<a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">overview</span>
+<span>Ringkasan</span>
+</a>
+<a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Item Pesanan</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high text-on-surface font-code-num text-body-sm">6 SKU</span>
+</a>
+<!-- ACTIVE TAB: Dokumen Terkait -->
+<a class="px-space-md py-space-sm text-primary font-label-md text-label-md font-bold flex items-center gap-2 relative bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Dokumen Terkait</span>
+<span class="px-1.5 py-0.5 bg-primary-container text-on-primary font-code-num text-body-sm">8 Berkas</span>
+<span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"></span>
+</a>
+<a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+<span>Invoice &amp; Pembayaran</span>
+<span class="px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant font-code-num text-body-sm">1</span>
+</a>
+<a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Audit Trail &amp; Log</span>
+</a>
+</div>
+</div>
+<!-- Main Content Grid: Split Data Layout -->
+<div class="px-margin pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Upload Dropzone & Accordion Document Hierarchy (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- SECTION 1: Modern Drag-and-Drop Enterprise Upload Module -->
+<div class="bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">upload_file</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
+                Pusat Unggah Dokumen O2C
+              </h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 bg-secondary"></span>
+              Auto-OCR &amp; Audit Log Siap
+            </span>
+</div>
+<!-- Drop Area -->
+<div class="bg-surface-container-low hover:bg-surface-container p-space-lg text-center cursor-pointer transition-colors relative mb-space-md group" id="drop-zone">
+<input accept=".pdf,.jpg,.jpeg,.png" class="hidden" id="file-input" multiple="" type="file"/>
+<div class="flex flex-col items-center justify-center gap-space-xs">
+<div class="w-12 h-12 bg-surface-container-highest text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">
+                Seret scan dokumen ke sini, atau <span class="text-primary underline decoration-2 underline-offset-2">Telusuri File</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Mendukung format PDF, JPG, PNG • Maksimal ukuran berkas 10 MB per dokumen
+              </p>
+</div>
+</div>
+<!-- Upload Meta Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-end bg-surface-container-low p-space-sm">
+<div class="md:col-span-4 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold" for="doc-type-select">Tipe Dokumen</label>
+<div class="relative">
+<select class="w-full h-9 bg-surface-container-lowest text-on-surface px-space-sm font-body-md text-body-md focus:outline-none appearance-none cursor-pointer" id="doc-type-select">
+<option disabled="" selected="" value="">Pilih Kategori...</option>
+<option value="po_customer">PO Customer</option>
+<option value="po_vendor">PO Vendor</option>
+<option value="bast">Penerimaan Barang / BAST</option>
+<option selected="" value="do_signed">DO Bertanda Tangan (Surat Jalan)</option>
+<option value="faktur">Faktur Penjualan</option>
+<option value="tukar_faktur">Tanda Terima Tukar Faktur</option>
+<option value="bukti_bayar">Bukti Pembayaran / Slip Transfer</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold" for="doc-ref-input">Nomor Referensi / Catatan</label>
+<input class="w-full h-9 bg-surface-container-lowest px-space-sm font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="doc-ref-input" placeholder="Contoh: SJ-2026-0892 (Batch 2 Driver Joko)" type="text"/>
+</div>
+<div class="md:col-span-3">
+<button class="w-full h-9 bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm" id="btn-upload-action">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+<span>Unggah Dokumen</span>
+</button>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Collapsible Document Tree / Accordions -->
+<div class="flex flex-col gap-space-sm">
+<!-- Accordion 1: PO Customer (1 Berkas) -->
+<div class="bg-surface-container-lowest shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between cursor-pointer select-none" onclick="toggleAccordion('acc-1', 'icon-1')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="icon-1">expand_less</span>
+<span class="material-symbols-outlined text-[20px] text-primary">description</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1. PO Customer (Purchase Order Pelanggan)</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-code-num text-body-sm font-semibold">1 Berkas</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+                  TERVERIFIKASI LENGKAP
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs" id="acc-1">
+<!-- Item Row -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center font-bold text-xs shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      PO_Pelanggan_PT_Maju_Sejahtera_PO-MS-8812.pdf
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>2.4 MB</span>
+<span>•</span>
+<span>Diunggah: Linda Kusuma (Sales)</span>
+<span>•</span>
+<span>18 Okt 2026, 14:15 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                    Valid &amp; Sesuai SO
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 2: PO Vendor (2 Berkas) -->
+<div class="bg-surface-container-lowest shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between cursor-pointer select-none" onclick="toggleAccordion('acc-2', 'icon-2')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="icon-2">expand_less</span>
+<span class="material-symbols-outlined text-[20px] text-primary">shopping_bag</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">2. PO Vendor (Surat Pesanan Pemasok)</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-code-num text-body-sm font-semibold">2 Berkas</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+                  TERVERIFIKASI
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs" id="acc-2">
+<!-- Item Row 1 -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center font-bold shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      PO-Vendor_Krakatau_Steel_PO-VND-0441.pdf
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>1.8 MB</span>
+<span>•</span>
+<span>Diunggah: Hendra Wijaya (Procurement)</span>
+<span>•</span>
+<span>20 Okt 2026, 09:30 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                    Disetujui Supplier
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item Row 2 -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center font-bold shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      PO-Vendor_SKF_Bearing_VND-0892.pdf
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>950 KB</span>
+<span>•</span>
+<span>Diunggah: Hendra Wijaya (Procurement)</span>
+<span>•</span>
+<span>20 Okt 2026, 11:20 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                    Konfirmasi Ready Stock
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 3: Penerimaan Barang (Inbound QC & BAST Gudang - 2 Berkas) -->
+<div class="bg-surface-container-lowest shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between cursor-pointer select-none" onclick="toggleAccordion('acc-3', 'icon-3')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="icon-3">expand_less</span>
+<span class="material-symbols-outlined text-[20px] text-primary">fact_check</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">3. Penerimaan Barang (Inbound QC &amp; BAST Gudang)</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-code-num text-body-sm font-semibold">2 Berkas</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+                  QC PASS • 100% SESUAI
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs" id="acc-3">
+<!-- Item Row 1: Image -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-secondary-container text-primary flex items-center justify-center font-bold shrink-0">
+<span class="material-symbols-outlined text-[24px]">image</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      Foto_Penerimaan_Fisik_Baja_Coil_Dock1.jpg
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>3.8 MB</span>
+<span>•</span>
+<span>Diunggah: Joko Purnomo (Logistik/Gudang)</span>
+<span>•</span>
+<span>22 Okt 2026, 11:45 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                    Lolos Uji Toleransi 1.2mm
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item Row 2: PDF BAST -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center font-bold shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      BAST_Inbound_Gudang_B-9812.pdf
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>1.2 MB</span>
+<span>•</span>
+<span>Diunggah: Bambang Triyono (GA/Gudang)</span>
+<span>•</span>
+<span>22 Okt 2026, 13:10 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                    Divalidasi Kepala Gudang
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 4: DO Bertanda Tangan (Surat Jalan & Bukti Serah Terima Klien) + AMBER WARNING -->
+<div class="bg-surface-container-lowest shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between cursor-pointer select-none" onclick="toggleAccordion('acc-4', 'icon-4')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="icon-4">expand_less</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">local_shipping</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">4. DO Bertanda Tangan (Surat Jalan &amp; Bukti Serah Terima)</span>
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed font-code-num text-body-sm font-semibold">1 dari 2 Berkas</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-tertiary-fixed-dim text-on-tertiary-fixed font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 bg-tertiary"></span>
+                  BELUM LENGKAP (PARSIAL)
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm" id="acc-4">
+<!-- Amber Notice Banner -->
+<div class="bg-tertiary-fixed p-space-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px] shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col font-body-sm text-body-sm text-on-tertiary-fixed">
+<span class="font-semibold text-tertiary">DO Bertanda Tangan Belum Diunggah Lengkap:</span>
+<span>Armada Batch 2 (Nopol B-9812-UIX) masih dalam perjalanan ke fasilitas Cikarang PT Maju Sejahtera. Baru 1 dari 2 Surat Jalan terunggah. Invoice penagihan belum dapat diterbitkan ke klien sebelum berkas lengkap.</span>
+</div>
+</div>
+<!-- Uploaded Row 1 -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center font-bold shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      SJ_DO_Pengiriman_Batch1_Signed_SJ-2026-0891.pdf
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>1.5 MB</span>
+<span>•</span>
+<span>Diunggah: Joko Purnomo (Sopir/Logistik Mobile)</span>
+<span>•</span>
+<span>24 Okt 2026, 14:20 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                    Parsial TTD (350 Lembar Diterima)
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Callout for Missing DO Batch 2 -->
+<div class="p-space-sm bg-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[22px]">pending_actions</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                      Surat Jalan SJ-2026-0892 belum kembali bertanda tangan
+                    </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                      Driver: Joko Purnomo • Estimasi tiba di gerbang pabrik: Hari ini 16:30 WIB
+                    </span>
+</div>
+</div>
+<button class="px-space-md py-1.5 bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary text-primary font-label-md text-label-md font-semibold transition-colors shrink-0 shadow-sm">
+                  + Unggah Scan DO Batch 2
+                </button>
+</div>
+</div>
+</div>
+<!-- Accordion 5: Faktur & Tanda Terima Tukar Faktur (1 Berkas) -->
+<div class="bg-surface-container-lowest shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between cursor-pointer select-none" onclick="toggleAccordion('acc-5', 'icon-5')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="icon-5">expand_less</span>
+<span class="material-symbols-outlined text-[20px] text-primary">receipt_long</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">5. Faktur &amp; Tanda Terima Tukar Faktur</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-code-num text-body-sm font-semibold">1 Berkas</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+                  DRAFT PENAGIHAN
+                </span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs" id="acc-5">
+<!-- Item Row 1 -->
+<div class="p-space-sm bg-surface-container-lowest hover:bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 bg-error-container text-error flex items-center justify-center font-bold shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate hover:text-primary cursor-pointer">
+                      Draft_Faktur_Pajak_dan_Invoice_INV-2026-0412.pdf
+                    </span>
+<div class="flex flex-wrap items-center gap-x-space-sm gap-y-0.5 font-body-sm text-body-sm text-on-surface-variant font-code-num">
+<span>850 KB</span>
+<span>•</span>
+<span>Diunggah: Siti Rahmawati (Operations/Finance)</span>
+<span>•</span>
+<span>24 Okt 2026, 10:00 WIB</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-space-sm shrink-0">
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                    Menunggu Approval DO Lengkap
+                  </span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Pratinjau Dokumen">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" title="Unduh Berkas">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 6: Bukti Pembayaran & Rekonsiliasi Bank (0 Berkas - Empty State) -->
+<div class="bg-surface-container-lowest shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between cursor-pointer select-none" onclick="toggleAccordion('acc-6', 'icon-6')">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-200" id="icon-6">expand_less</span>
+<span class="material-symbols-outlined text-[20px] text-outline">payments</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">6. Bukti Pembayaran &amp; Rekonsiliasi Bank</span>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-code-num text-body-sm">0 Berkas</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                  JATUH TEMPO NET 30D
+                </span>
+</div>
+</div>
+<div class="p-space-md" id="acc-6">
+<div class="bg-surface-container-low p-space-md text-center flex flex-col items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[32px]">account_balance</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-medium">Belum Ada Bukti Pembayaran Masuk</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+                  Tagihan senilai Rp 185.000.000 akan jatuh tempo 30 hari setelah tukar faktur diverifikasi oleh Finance PT Maju Sejahtera. Berkas mutasi bank akan otomatis dicocokkan via API BCA Virtual Account.
+                </p>
+<button class="mt-space-xs px-space-md py-1.5 bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Catat Pembayaran Manual</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: O2C Compliance & Audit Panels (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Widget 1: Progress Kelengkapan Dokumen -->
+<div class="bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Kelengkapan Berkas O2C</span>
+<span class="font-code-num text-headline-sm text-primary font-bold">75%</span>
+</div>
+<!-- Custom Meter Bar -->
+<div class="w-full h-3 bg-surface-container-highest overflow-hidden mb-space-sm">
+<div class="h-full bg-primary-container" style="width: 75%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+<span class="font-semibold text-on-surface">6 dari 8 Dokumen Mandatori</span> telah diunggah dan terverifikasi tanda tangan basah / digital.
+          </p>
+<!-- Status Indicator Matrix -->
+<div class="space-y-space-xs font-body-sm text-body-sm">
+<div class="flex items-center justify-between p-1.5 bg-surface-container-low">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                PO Customer Asli
+              </span>
+<span class="font-label-sm text-label-sm font-code-num text-primary font-semibold">LENGKAP</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-low">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                PO Vendor Pemasok (2/2)
+              </span>
+<span class="font-label-sm text-label-sm font-code-num text-primary font-semibold">LENGKAP</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-low">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+                Inbound BAST &amp; Foto QC
+              </span>
+<span class="font-label-sm text-label-sm font-code-num text-primary font-semibold">LENGKAP</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-tertiary-fixed">
+<span class="flex items-center gap-1.5 text-on-tertiary-fixed font-medium">
+<span class="material-symbols-outlined text-[16px] text-tertiary">error</span>
+                Surat Jalan DO TTD (1/2)
+              </span>
+<span class="font-label-sm text-label-sm font-code-num text-tertiary font-bold">KURANG 1</span>
+</div>
+<div class="flex items-center justify-between p-1.5 bg-surface-container-low">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-outline">pending</span>
+                Tanda Terima Tukar Faktur
+              </span>
+<span class="font-label-sm text-label-sm font-code-num text-outline font-semibold">PENDING DO</span>
+</div>
+</div>
+</div>
+<!-- Widget 2: Ketentuan Audit & Regulasi Faktur Pajak -->
+<div class="bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">policy</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Ketentuan Audit O2C</span>
+</div>
+<div class="flex flex-col gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-primary-container shrink-0 mt-2"></span>
+<span><strong>Validasi Stempel Basah:</strong> Khusus PT Maju Sejahtera, berkas DO harus mencantumkan cap basah "Penerimaan Logistik Plant 2" beserta tanda tangan jelas penerima.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-primary-container shrink-0 mt-2"></span>
+<span><strong>Faktur Pajak Elektronik:</strong> NSFP diterbitkan maksimal 3 hari kerja setelah DO tervalidasi 100% lengkap tanpa selisih kuantitas.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-primary-container shrink-0 mt-2"></span>
+<span><strong>Penukaran Faktur:</strong> Hari penyerahan berkas fisik loket finance pelanggan: setiap Selasa &amp; Kamis pukul 09:00 - 14:00 WIB.</span>
+</div>
+</div>
+</div>
+<!-- Widget 3: Aktivitas Terakhir Dokumen -->
+<div class="bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Aktivitas Terakhir Dokumen</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">update</span>
+</div>
+<div class="relative pl-5 space-y-space-md">
+<!-- Continuous vertical line -->
+<div class="absolute left-1.5 top-2 bottom-2 w-0.5 bg-surface-container-highest"></div>
+<!-- Activity 1 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 bg-primary rounded-full"></div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Scan DO Batch 1 diunggah</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oleh Joko Purnomo (Logistik Driver via App Mobile)</span>
+<span class="font-code-num text-body-sm text-outline">Hari ini, 14:20 WIB</span>
+</div>
+<!-- Activity 2 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 bg-primary-container rounded-full"></div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Draft Invoice Pajak dibuat</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oleh Siti Rahmawati (Operations Lead)</span>
+<span class="font-code-num text-body-sm text-outline">Hari ini, 10:00 WIB</span>
+</div>
+<!-- Activity 3 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 bg-outline rounded-full"></div>
+<span class="font-body-md text-body-md text-on-surface font-medium">BAST Inbound divalidasi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oleh Bambang Triyono (GA / Kepala Gudang)</span>
+<span class="font-code-num text-body-sm text-outline">22 Okt 2026, 13:10 WIB</span>
+</div>
+<!-- Activity 4 -->
+<div class="relative flex flex-col gap-0.5">
+<div class="absolute -left-5 top-1 w-2.5 h-2.5 bg-outline rounded-full"></div>
+<span class="font-body-md text-body-md text-on-surface font-medium">PO Vendor SKF &amp; KS Diunggah</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Oleh Hendra Wijaya (Procurement Lead)</span>
+<span class="font-code-num text-body-sm text-outline">20 Okt 2026, 11:20 WIB</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive JavaScript for Drag & Drop and Accordion Toggling -->
+<script>
+    function toggleAccordion(contentId, iconId) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      if (!content || !icon) return;
+
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.classList.remove('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    // Drag and Drop simulation
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+
+    if (dropZone && fileInput) {
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('bg-surface-container-high');
+      });
+
+      dropZone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('bg-surface-container-high');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('bg-surface-container-high');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          const fileName = e.dataTransfer.files[0].name;
+          const refInput = document.getElementById('doc-ref-input');
+          if (refInput && !refInput.value) {
+            refInput.value = fileName;
+          }
+          alert('Berkas siap diunggah: ' + fileName);
+        }
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length > 0) {
+          const fileName = fileInput.files[0].name;
+          const refInput = document.getElementById('doc-ref-input');
+          if (refInput && !refInput.value) {
+            refInput.value = fileName;
+          }
+          alert('Berkas dipilih: ' + fileName);
+        }
+      });
+    }
+
+    const uploadBtn = document.getElementById('btn-upload-action');
+    if (uploadBtn) {
+      uploadBtn.addEventListener('click', () => {
+        const typeSelect = document.getElementById('doc-type-select');
+        const refInput = document.getElementById('doc-ref-input');
+        if (!typeSelect.value) {
+          alert('Silakan pilih tipe dokumen terlebih dahulu.');
+          typeSelect.focus();
+          return;
+        }
+        alert('Simulasi Unggah Berkas: Dokumen ' + typeSelect.value + ' berhasil dimasukkan ke antrean OCR.');
+        if (refInput) refInput.value = '';
+      });
+    }
+  </script>
+</div></main></div></body></html>
