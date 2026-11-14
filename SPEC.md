@@ -100,11 +100,28 @@ Reminder dijalankan oleh endpoint cron `/api/cron/reminders` (dilindungi secret 
 - Admin: user, customer, vendor
 
 ## 10. Struktur Folder
+
+Kode aplikasi tinggal di dua repo terpisah. Repo ini hanya orkestrasi (kontrak + docs).
+
 ```
-/client   (Next.js App Router)
-/server   (Express, routes/controllers/services/models)
-  /api/index.js  (entry serverless)
+ordertrack-fe/            Next.js App Router
+  app/                    route + layout + halaman
+  components/ui/          primitive shadcn-style
+  test/                   node:test
+
+ordertrack-be/            Express: routes -> controllers -> services -> models
+  src/routes/
+  src/controllers/
+  src/services/           semua transisi status wajib lewat sini
+  src/models/
+  src/middleware/
+  api/index.js            entry serverless
+  test/
+  scripts/                seed, tooling satu-kali
+
+portofolio/               repo ini: SPEC.md, AGENTS.md, docs/ (kontrak, task card, QA, evidence)
 ```
+
 Service layer terpisah dari controller. Semua transisi status lewat service, bukan langsung di route.
 
 ## 11. Fase Build (satu prompt satu fase, commit tiap fase jalan)
