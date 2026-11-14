@@ -1,6 +1,6 @@
 # TASK-010 — FE visual polish with shadcn/ui
 
-Status: `IN_PROGRESS`
+Status: `READY_FOR_QA`
 Role: FE
 Repository: `/Users/lazuardifadhilah/Code/ordertrack-fe`
 Base: `integration/TASK-009-phase2-auth`
