@@ -1,6 +1,6 @@
 # TASK-013 — FE reference shell alignment
 
-Status: `READY_FOR_REVIEW`
+Status: `MERGED`
 Role: FE
 Repository: `/Users/lazuardifadhilah/Code/ordertrack-fe`
 Base: `feat/TASK-010-fe-visual-polish`
