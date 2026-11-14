@@ -6,7 +6,7 @@ Kamu hanya memainkan SATU role per sesi (disebut di prompt pembukaan). Jangan me
 ## 0. Project
 Order-to-Cash Tracker (MERN). Detail fitur, model data, status, dan fase build ada di `SPEC.md`. Itu sumber kebenaran. Kalau ada konflik antara kode dan SPEC, tanya manusia, jangan menebak.
 
-Stack: Next.js (App Router) + Tailwind di `/client`, Node + Express + Mongoose di `/server`, MongoDB Atlas, deploy Vercel (2 project terpisah). Logika bisnis HANYA di Express; Next.js hanya UI, jangan membuat Route Handlers berisi logika bisnis.
+Stack: Next.js (App Router) + Tailwind di `/client`, Node + Express + Mongoose di `/server`, MongoDB Atlas, deploy Vercel (2 project terpisah). UI FE memakai shadcn/ui di atas Tailwind; icon memakai `react-icons`; toast ephemeral memakai shadcn Sonner; notifikasi persisten memakai model Notification di backend. Logika bisnis HANYA di Express; Next.js hanya UI, jangan membuat Route Handlers berisi logika bisnis.
 Struktur: `/client`, `/server` (routes → controllers → services → models), `/docs`.
 
 ## 1. Aturan Global (berlaku untuk semua role)

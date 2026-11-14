@@ -24,7 +24,10 @@ Workers inherit the PM session's active model and provider. `delegation.model` a
 - JavaScript ES modules for the first build; no TypeScript migration unless explicitly approved
 - Tailwind CSS
 - `next/font` for Geist and Space Grotesk
-- Material Symbols pattern from the Stitch reference; do not add an icon library without approval
+- shadcn/ui components on top of Tailwind, customized to the OrderTrack design tokens
+- `react-icons` for icons; keep one coherent icon family per surface and avoid hand-built SVG icons
+- shadcn Sonner for ephemeral toast feedback; persistent notification-center records use the backend Notification model
+- Stitch output is visual inspiration, not an icon-library requirement
 - Calls the Express API through same-origin `/api/*` rewrites
 - Owns loading, empty, error, responsive, and role-specific UI states
 - Uses Stitch output only as visual inspiration, not as application markup
