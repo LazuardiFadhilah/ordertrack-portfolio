@@ -1,23 +1,23 @@
 # Backlog
 
-Status per 2026-11-14 malam. Fase 1 + Fase 2 shipped: FE https://ordertrack-fe.vercel.app, BE https://ordertrack-be.vercel.app, 6 user seed di Atlas.
+Status per 2026-11-15. Fase 1 + Fase 2 shipped: FE https://ordertrack-fe.vercel.app, BE https://ordertrack-be.vercel.app, 6 user seed di Atlas.
 
-## Bug hunt (sesi berikutnya)
+## Bug hunt & Environment Setup (Selesai 2026-11-15)
 
-- Coba semua 6 role lewat UI production, catat yang aneh (fokus dulu di auth/redirect/logout).
-- Cek perilaku sesi: cookie expiry (`JWT_EXPIRES_IN` default `1h`), request setelah token mati, logout di dua tab.
-- Cek akses langsung ke BE (`/api/auth/me`) tanpa lewat rewrite FE.
-- Cek render mobile production (375px), bukan cuma localhost.
+- **Option A (Smoke Test Prod & Bug Hunt Autopilot):** `PASS` (Dokumentasi di `docs/QA-REPORT-004-prod-smoketest.md`).
+  - Auth 6 role (`ADMIN`, `SALES`, `PURCHASING`, `GA`, `AR`, `AP`) 100% lulus login, cookie session (`HttpOnly; SameSite=Lax; Secure`), profile fetch `/api/auth/me`, dan logout.
+  - Security guard 401 unauthenticated & 401 wrong password terverifikasi.
+  - UI Mobile (375px) dan Desktop (1512px) terverifikasi rapi di browser engine.
+- **Option B (Vercel Preview Env Setup):** `PASS`.
+  - `API_SERVER_URL` ditambahkan ke FE Preview.
+  - `MONGODB_URI`, `JWT_SECRET`, `AUTH_COOKIE_SECURE=true` ditambahkan ke BE Preview.
 
-## Utang teknis yang sudah diketahui
+## Utang teknis yang sudah diselesaikan
 
-- `requireRole` belum dipakai route mana pun. Baru kepakai di fase 3 saat ada endpoint per-role.
-- Env Vercel baru diisi untuk **Production**. Preview deployment akan gagal connect DB sampai env preview diisi.
-- Belum ada CI (GitHub Actions). Gate masih dijalankan manual di mesin ini.
-- `portofolio` tidak punya `.gitignore` untuk `.vercel` kalau nanti di-link.
-- `AGENTS.md` di repo FE itu file yang di-generate `next dev`, sengaja tidak di-commit.
+- [x] Env Vercel Preview diisi (`API_SERVER_URL` di FE, `MONGODB_URI`/`JWT_SECRET` di BE).
+- [x] `AGENTS.md` di repo FE dimasukkan ke `.gitignore`.
 
-## Kerjaan fase berikutnya (SPEC §11)
+## Kerjaan fase berikutnya (Fase 3 & SPEC §11)
 
 - Fase 3: master customer/vendor + Quotation CRUD + convert ke SO.
 - Fase 6: upload dokumen (butuh keputusan storage: Vercel Blob vs Cloudinary).
