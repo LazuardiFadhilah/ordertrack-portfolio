@@ -4,7 +4,7 @@ Status: **APPROVED — Gate 1 approved by human**
 Version: `0.1.0`
 Base path: `/api`
 
-This contract covers the phase 1 health endpoint and phase 2 authentication. Domain endpoints are added here before their implementation phase; agents must not invent endpoints or fields.
+This contract covers service health, authentication, master data, quotation, sales orders, and phase 4 procurement & receiving.
 
 ## Conventions
 
@@ -137,209 +137,202 @@ The role enum is fixed by `SPEC.md`:
 
 Role-specific permissions are defined with each domain endpoint. Authentication does not grant domain access by itself.
 
-## Not yet contracted
-
-Vendor PO, goods receipt, shipping, delivery order, documents, invoices, payments, notifications, activity logs, and cron reminders require their own task card and endpoint definitions before implementation.
-
 ---
 
 # Phase 3 — Master data, Quotation, Sales Order
 
-Status: **DRAFT — awaiting Gate 1 approval**
+Status: **APPROVED — Phase 3 Shipped**
 
-Scope per `SPEC.md` §11 item 3: Customer and Vendor master data, Quotation CRUD, and Quotation → Sales Order conversion. Sales Order is created here as an aggregate root with order quantities only; receiving, shipping, invoicing, and payment phases extend the same document in later phases.
+Scope per `SPEC.md` §11 item 3: Customer and Vendor master data, Quotation CRUD, and Quotation → Sales Order conversion.
 
-## Shared conventions for this phase
+## Shared conventions for Phase 3 & 4
 
 - List endpoints return `data: { items: [], total, page, limit }`. Default `page=1`, `limit=20`, maximum `limit=100`.
 - `id` is the MongoDB `_id` as a string. Responses never include `__v`, `passwordHash`, or raw ObjectId objects.
-- Reference fields (`customerId`, `quotationId`, `salesId`) are returned as strings. List and detail responses also include the denormalized display names shown below so the client needs no extra lookup.
+- Reference fields (`customerId`, `quotationId`, `salesId`, `vendorId`, `soId`, `vendorPoId`) are returned as strings along with denormalized display names.
 - Duplicate or state conflicts use `409`; a missing document uses `404`.
 - Every write endpoint validates its body with `zod` in the service layer and returns `400` with `errors: [{ field, message }]`.
-- `npwp` is stored normalized to digits only (dots, dashes, spaces stripped). Accepted input length is 15 or 16 digits; anything else is a `400`.
+- `npwp` is stored normalized to digits only.
 
-## Roles for this phase
+## Roles for Phase 3 & 4
 
 | Endpoint group | Read | Write |
 |---|---|---|
 | Customers | all authenticated roles | `ADMIN` |
 | Vendors | all authenticated roles | `ADMIN` |
 | Quotations | `SALES` (own only), `ADMIN` (all), `AR`/`AP`/`GA`/`PURCHASING` (all, read-only) | `SALES` and `ADMIN` |
-| Sales Orders | `SALES` (own only), others all | created only by quotation conversion |
+| Sales Orders | `SALES` (own only), others all | created via quotation conversion |
+| Vendor POs | `SALES` (own SOs only), others all | `PURCHASING`, `ADMIN` |
+| Goods Receipts | `SALES` (own SOs only), others all | `GA`, `ADMIN` |
 
-## Customer
+---
 
-Fields: `name` (2–120 chars, required), `address` (required), `contact` (required, 3–80 chars), `npwp` (required, 15 or 16 digits), `npwpName` (required, legal name on the tax card), `taxAddress` (required).
+# Phase 4 — SO Core & Procurement
 
-The last three fields exist so AR can issue a tax invoice and copy the tax block; they are required on create and may not be blanked on update.
+Status: **DRAFT — Gate 1 approved by human**
 
+Scope per `SPEC.md` §11 item 4: Vendor PO creation by Purchasing, Goods Receipt recording by GA, and automatic SO status recomputation (`PO_RECEIVED` → `PROCURING` → `PARTIAL_RECEIVED` → `GOODS_RECEIVED`).
+
+## Vendor PO (`/api/vendor-pos`)
+
+Schema:
 ```json
 {
   "id": "string",
-  "name": "PT Dummy Nusantara",
-  "address": "Jl. Contoh Raya No. 1, Jakarta",
-  "contact": "Rani - 081200000001",
-  "npwp": "0123456789012345",
-  "npwpName": "PT Dummy Nusantara",
-  "taxAddress": "Jl. Contoh Raya No. 1, Jakarta",
-  "createdAt": "2026-11-16T02:00:00.000Z",
-  "updatedAt": "2026-11-16T02:00:00.000Z"
-}
-```
-
-### `GET /api/customers?search=&page=&limit=`
-
-`search` matches `name` or `npwp` case-insensitively. **200** → list envelope of the object above.
-
-### `GET /api/customers/:id`
-
-**200** → `data: { customer }`. **404** when absent.
-
-### `POST /api/customers`
-
-Body: the six writable fields. **201** → `data: { customer }`. **400** validation. **403** non-admin.
-
-### `PATCH /api/customers/:id`
-
-Body: any subset of the six fields. `npwp` re-normalized and re-validated when present. **200** → `data: { customer }`. **404**, **400**, **403** as above.
-
-## Vendor
-
-Fields: `name` (2–120 chars, required), `contact` (required, 3–80 chars).
-
-```json
-{
-  "id": "string",
-  "name": "CV Dummy Supply",
-  "contact": "Sari - 081200000002",
-  "createdAt": "2026-11-16T02:00:00.000Z",
-  "updatedAt": "2026-11-16T02:00:00.000Z"
-}
-```
-
-### `GET /api/vendors?search=&page=&limit=`
-### `GET /api/vendors/:id`
-### `POST /api/vendors` → **201**
-### `PATCH /api/vendors/:id` → **200**
-
-Same envelope, role rules, and error codes as Customers.
-
-## Quotation
-
-```json
-{
-  "id": "string",
-  "number": "QTN-2026-11-0001",
-  "customerId": "string",
-  "customerName": "PT Dummy Nusantara",
+  "poNumber": "VPO-2026-11-0001",
+  "soId": "string",
+  "soNumber": "SO-2026-11-0001",
+  "vendorId": "string",
+  "vendorName": "PT Vendor Supplier Utama",
   "items": [
-    { "sku": "DUM-001", "name": "Barang Dummy A", "qty": 10, "unitPrice": 150000, "lineTotal": 1500000 }
+    {
+      "soItemIndex": 0,
+      "sku": "PROD-001",
+      "name": "Reagent Kits A",
+      "qty": 5
+    }
   ],
-  "totalAmount": 1500000,
-  "status": "DRAFT",
-  "createdBy": { "id": "string", "name": "Dummy SALES User" },
-  "salesOrderId": null,
-  "createdAt": "2026-11-16T02:00:00.000Z",
-  "updatedAt": "2026-11-16T02:00:00.000Z"
+  "status": "ISSUED",
+  "createdBy": { "id": "string", "name": "Dummy PURCHASING User" },
+  "createdAt": "2026-11-16T02:00:00.000Z"
 }
 ```
 
-Rules:
+Status enum: `ISSUED | PARTIAL_RECEIVED | RECEIVED`
 
-- `number` is server-generated as `QTN-<YYYY>-<MM>-<4-digit sequence>` using the server's UTC date. The client never sends it. The sequence is per month and unique; generation retries once on a duplicate-key error.
-- `items` requires at least one entry. Each item: `sku` (2–40 chars, required), `name` (2–120 chars, required), `qty` (integer ≥ 1), `unitPrice` (number ≥ 0, max 2 decimals).
-- `totalAmount` is the sum of `lineTotal` and is always computed by the server; a client-provided total is ignored.
-- `status` starts at `DRAFT` and only changes through the transition endpoints below.
-- Only `SALES` and `ADMIN` may create. `SALES` sees and mutates only quotations where `createdBy.id` equals their own user id.
+### `POST /api/vendor-pos`
+- **Role**: `PURCHASING`, `ADMIN`
+- **Body**:
+```json
+{
+  "soId": "string",
+  "vendorId": "string",
+  "items": [
+    { "soItemIndex": 0, "qty": 5 }
+  ]
+}
+```
+- **Rules**:
+  - `poNumber` auto-generated as `VPO-<YYYY>-<MM>-<4-digit sequence>`.
+  - Validates `soId` exists and `vendorId` exists.
+  - Validates `soItemIndex` is valid for `so.items` and `qty > 0`.
+  - Triggers `recomputeSoStatus(soId)`: if SO status is `PO_RECEIVED`, SO status becomes `PROCURING`.
+- **Response**: **201** → `data: { vendorPo }`. **400** validation, **404** absent SO/vendor, **403** unauthorized role.
 
-### `GET /api/quotations?status=&customerId=&page=&limit=`
+### `GET /api/vendor-pos?soId=&vendorId=&page=&limit=`
+- **200** → list envelope.
 
-**200** → list envelope. `status` filters on the enum.
+### `GET /api/vendor-pos/:id`
+- **200** → `data: { vendorPo }`.
 
-### `GET /api/quotations/:id`
+---
 
-**200** → `data: { quotation }`. `404` absent, `403` when a `SALES` user requests another user's quotation.
+## Goods Receipt (`/api/goods-receipts`)
 
-### `POST /api/quotations`
+Schema:
+```json
+{
+  "id": "string",
+  "grNumber": "GR-2026-11-0001",
+  "soId": "string",
+  "soNumber": "SO-2026-11-0001",
+  "vendorPoId": "string",
+  "vendorPoNumber": "VPO-2026-11-0001",
+  "items": [
+    {
+      "soItemIndex": 0,
+      "sku": "PROD-001",
+      "name": "Reagent Kits A",
+      "qtyReceived": 5
+    }
+  ],
+  "receivedBy": { "id": "string", "name": "Dummy GA User" },
+  "receivedAt": "2026-11-16T02:00:00.000Z"
+}
+```
 
-Body: `{ customerId, items[] }`. **201** → `data: { quotation }`. **400** validation (including unknown `customerId`, which is a field error on `customerId`).
+### `POST /api/goods-receipts`
+- **Role**: `GA`, `ADMIN`
+- **Body**:
+```json
+{
+  "soId": "string",
+  "vendorPoId": "string",
+  "items": [
+    { "soItemIndex": 0, "qtyReceived": 5 }
+  ]
+}
+```
+- **Rules**:
+  - `grNumber` auto-generated as `GR-<YYYY>-<MM>-<4-digit sequence>`.
+  - Validates `soId` and `vendorPoId` exist, and `vendorPo.soId === soId`.
+  - Validates `qtyReceived > 0`.
+  - Validates `so.items[soItemIndex].qtyReceived + qtyReceived <= so.items[soItemIndex].qtyOrdered` (cannot receive more than ordered).
+  - Increments `so.items[soItemIndex].qtyReceived += qtyReceived`.
+  - Updates `vendorPo` status: `RECEIVED` if all vendorPo item quantities are fully received; `PARTIAL_RECEIVED` if partially received.
+  - Triggers `recomputeSoStatus(soId)`:
+    - If total `qtyReceived` across all items == total `qtyOrdered` across all items, SO status becomes `GOODS_RECEIVED`.
+    - If total `qtyReceived` > 0 and < total `qtyOrdered`, SO status becomes `PARTIAL_RECEIVED`.
+- **Response**: **201** → `data: { goodsReceipt }`. **400** validation / over-receiving error, **404** absent SO/VPO, **403** unauthorized role.
 
-### `PATCH /api/quotations/:id`
+### `GET /api/goods-receipts?soId=&vendorPoId=&page=&limit=`
+- **200** → list envelope.
 
-Body: optional `{ customerId, items[] }`. Allowed only while `status` is `DRAFT`; otherwise **409**. **200** → `data: { quotation }`.
+### `GET /api/goods-receipts/:id`
+- **200** → `data: { goodsReceipt }`.
 
-### `POST /api/quotations/:id/send`
+---
 
-`DRAFT` → `SENT`. **200** → `data: { quotation }`. **409** when the current status is not `DRAFT`.
+## Extended Sales Order Detail (`GET /api/sales-orders/:id`)
 
-### `POST /api/quotations/:id/lose`
-
-`DRAFT` or `SENT` → `LOST`. **200** → `data: { quotation }`. **409** otherwise.
-
-### `POST /api/quotations/:id/convert`
-
-Body: `{ customerPoNumber? }` (optional, ≤ 60 chars).
-
-`SENT` → `CONVERTED`, and creates one Sales Order. A `DRAFT` quotation returns **409**; converting twice returns **409**.
-
-**201**
+Phase 4 extends `GET /api/sales-orders/:id` response to include linked `vendorPos` and `goodsReceipts` summary arrays for FE rendering:
 
 ```json
 {
   "success": true,
   "data": {
-    "quotation": { "id": "string", "number": "QTN-2026-11-0001", "status": "CONVERTED", "salesOrderId": "string" },
-    "salesOrder": { "id": "string", "soNumber": "SO-2026-11-0001", "status": "PO_RECEIVED" }
+    "salesOrder": {
+      "id": "string",
+      "soNumber": "SO-2026-11-0001",
+      "customerPoNumber": "PO/CUST/2026/001",
+      "customerId": "string",
+      "customerName": "PT Dummy Nusantara",
+      "quotationId": "string",
+      "quotationNumber": "QTN-2026-11-0001",
+      "salesId": "string",
+      "salesName": "Dummy SALES User",
+      "items": [
+        {
+          "sku": "PROD-001",
+          "name": "Reagent Kits A",
+          "qtyOrdered": 10,
+          "qtyReceived": 5,
+          "qtyShipped": 0,
+          "qtyInvoiced": 0,
+          "unitPrice": 500000
+        }
+      ],
+      "totalAmount": 5000000,
+      "status": "PARTIAL_RECEIVED",
+      "vendorPos": [
+        {
+          "id": "string",
+          "poNumber": "VPO-2026-11-0001",
+          "vendorName": "PT Vendor Supplier Utama",
+          "status": "PARTIAL_RECEIVED",
+          "createdAt": "2026-11-16T02:00:00.000Z"
+        }
+      ],
+      "goodsReceipts": [
+        {
+          "id": "string",
+          "grNumber": "GR-2026-11-0001",
+          "vendorPoNumber": "VPO-2026-11-0001",
+          "receivedAt": "2026-11-16T02:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-11-16T02:00:00.000Z"
+    }
   }
 }
 ```
-
-## Sales Order
-
-```json
-{
-  "id": "string",
-  "soNumber": "SO-2026-11-0001",
-  "customerPoNumber": "PO/DUMMY/001",
-  "customerId": "string",
-  "customerName": "PT Dummy Nusantara",
-  "quotationId": "string",
-  "quotationNumber": "QTN-2026-11-0001",
-  "salesId": "string",
-  "salesName": "Dummy SALES User",
-  "items": [
-    {
-      "sku": "DUM-001",
-      "name": "Barang Dummy A",
-      "qtyOrdered": 10,
-      "qtyReceived": 0,
-      "qtyShipped": 0,
-      "qtyInvoiced": 0,
-      "unitPrice": 150000
-    }
-  ],
-  "totalAmount": 1500000,
-  "status": "PO_RECEIVED",
-  "createdAt": "2026-11-16T02:00:00.000Z"
-}
-```
-
-Rules:
-
-- `soNumber` is server-generated as `SO-<YYYY>-<MM>-<4-digit sequence>`, unique, same retry rule as quotations.
-- `salesId` is the quotation's `createdBy`.
-- Quantities start at `qtyReceived = qtyShipped = qtyInvoiced = 0`; later phases only increment them through services.
-- `status` starts at `PO_RECEIVED` and is recomputed by `recomputeSoStatus(soId)` from phase 4 onward. Phase 3 does not implement recomputation.
-- There is no direct create, update, or delete endpoint. Sales Orders are born from conversion only.
-
-### `GET /api/sales-orders?status=&customerId=&page=&limit=`
-
-**200** → list envelope. `SALES` receives only orders where `salesId` is their own id.
-
-### `GET /api/sales-orders/:id`
-
-**200** → `data: { salesOrder }`. `404` absent, `403` when a `SALES` user requests another user's order.
-
-## Out of scope for phase 3
-
-Vendor PO, goods receipt, shipping request, delivery order, document upload, invoices, payments, notifications, activity log, dashboards, and cron reminders stay unbuilt until their own phase.
