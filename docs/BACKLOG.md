@@ -28,7 +28,7 @@ Status per 2026-11-16. Fase 1 + Fase 2 + Fase 3 shipped: FE https://ordertrack-f
 
 ## Kerjaan fase berikutnya (Fase 3 & SPEC §11)
 
-- **BE Documentation:** Buat Postman Collection (`ordertrack-be.postman_collection.json`) & OpenAPI/Swagger spec di repo BE untuk kemudahan testing endpoint.
+- [x] **BE Documentation:** Buat Postman Collection (`ordertrack-be.postman_collection.json`) di repo BE untuk kemudahan testing endpoint.
 - Fase 3: master customer/vendor + Quotation CRUD + convert ke SO.
 - Fase 6: upload dokumen (butuh keputusan storage: Vercel Blob vs Cloudinary).
 - Fase 9: notifikasi in-app + ActivityLog.
