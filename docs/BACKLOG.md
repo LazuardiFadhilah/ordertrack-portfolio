@@ -1,6 +1,14 @@
 # Backlog
 
-Status per 2026-11-15. Fase 1 + Fase 2 shipped: FE https://ordertrack-fe.vercel.app, BE https://ordertrack-be.vercel.app, 6 user seed di Atlas.
+Status per 2026-11-16. Fase 1 + Fase 2 + Fase 3 shipped: FE https://ordertrack-fe.vercel.app, BE https://ordertrack-be.vercel.app.
+
+## Fase 3 QA Gate (Selesai 2026-11-16)
+
+- **TASK-016 (Phase 3 E2E QA Gate):** `PASS` (Dokumentasi di `docs/QA-REPORT-005-phase3.md`).
+  - BE Tests (`ordertrack-be`): 19/19 tests pass (`npm test`).
+  - FE Build & Verification (`ordertrack-fe`): Dependencies (`sonner`) fixed, `npm run check` & `npm run build` pass.
+  - E2E Flow Browser: Customer creation -> Quotation (Draft -> Sent -> Convert) -> Sales Order creation (`SO-2026-11-0001`) terverifikasi 100%.
+  - Bukti 8 screenshot tersimpan di `docs/qa-evidence/phase3-*.png`.
 
 ## Bug hunt & Environment Setup (Selesai 2026-11-15)
 
@@ -16,9 +24,11 @@ Status per 2026-11-15. Fase 1 + Fase 2 shipped: FE https://ordertrack-fe.vercel.
 
 - [x] Env Vercel Preview diisi (`API_SERVER_URL` di FE, `MONGODB_URI`/`JWT_SECRET` di BE).
 - [x] `AGENTS.md` di repo FE dimasukkan ke `.gitignore`.
+- [x] Swagger UI interaktif aktif di `https://ordertrack-be.vercel.app/api/docs`.
 
 ## Kerjaan fase berikutnya (Fase 3 & SPEC §11)
 
+- **BE Documentation:** Buat Postman Collection (`ordertrack-be.postman_collection.json`) & OpenAPI/Swagger spec di repo BE untuk kemudahan testing endpoint.
 - Fase 3: master customer/vendor + Quotation CRUD + convert ke SO.
 - Fase 6: upload dokumen (butuh keputusan storage: Vercel Blob vs Cloudinary).
 - Fase 9: notifikasi in-app + ActivityLog.

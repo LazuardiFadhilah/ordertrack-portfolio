@@ -1,6 +1,6 @@
 # TASK-016 — Phase 3 QA gate
 
-Status: `BLOCKED` (waits for TASK-014 and TASK-015)
+Status: `PASS`
 Role: QA
 Repository: `/Users/lazuardifadhilah/Code/portofolio` (evidence), plus both code repos
 Branch: `test/TASK-016-phase3-qa`
