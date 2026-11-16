@@ -16,7 +16,7 @@ Status per 2026-11-16. Fase 1 + Fase 2 + Fase 3 shipped: FE https://ordertrack-f
   - BE Tests (`ordertrack-be`): 24/24 tests pass (`npm test`).
   - FE Build & Verification (`ordertrack-fe`): `npm run check` & `npm run build` pass.
   - Vendor PO creation (Purchasing) -> SO `PROCURING`; Goods Receipt partial/full (GA) -> SO `PARTIAL_RECEIVED` / `GOODS_RECEIVED`.
-  - Branch `feat/TASK-017-phase4-be` & `feat/TASK-018-phase4-fe` di-push ke GitHub, belum di-merge ke `main`.
+  - **Merged & deployed ke Vercel 2026-11-16.**
 
 ## Bug hunt & Environment Setup (Selesai 2026-11-15)
 
@@ -38,7 +38,7 @@ Status per 2026-11-16. Fase 1 + Fase 2 + Fase 3 shipped: FE https://ordertrack-f
 
 - [x] **BE Documentation:** Buat Postman Collection (`ordertrack-be.postman_collection.json`) di repo BE untuk kemudahan testing endpoint.
 - [x] Fase 3: master customer/vendor + Quotation CRUD + convert ke SO.
-- Fase 4: SO Core & Procurement (Vendor PO + Goods Receipt) — branch ready, pending merge.
+- [x] Fase 4: SO Core & Procurement (Vendor PO + Goods Receipt) — merged & deployed.
 - Fase 6: upload dokumen (butuh keputusan storage: Vercel Blob vs Cloudinary).
 - Fase 9: notifikasi in-app + ActivityLog.
 - Fase 11: cron reminder (butuh `CRON_SECRET` + perhatian limit free tier).
