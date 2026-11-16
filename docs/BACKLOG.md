@@ -10,6 +10,14 @@ Status per 2026-11-16. Fase 1 + Fase 2 + Fase 3 shipped: FE https://ordertrack-f
   - E2E Flow Browser: Customer creation -> Quotation (Draft -> Sent -> Convert) -> Sales Order creation (`SO-2026-11-0001`) terverifikasi 100%.
   - Bukti 8 screenshot tersimpan di `docs/qa-evidence/phase3-*.png`.
 
+## Fase 4 QA Gate (Selesai 2026-11-17)
+
+- **TASK-019 (Phase 4 E2E QA Gate):** `PASS` (Dokumentasi di `docs/QA-REPORT-006-phase4.md`).
+  - BE Tests (`ordertrack-be`): 24/24 tests pass (`npm test`).
+  - FE Build & Verification (`ordertrack-fe`): `npm run check` & `npm run build` pass.
+  - Vendor PO creation (Purchasing) -> SO `PROCURING`; Goods Receipt partial/full (GA) -> SO `PARTIAL_RECEIVED` / `GOODS_RECEIVED`.
+  - Branch `feat/TASK-017-phase4-be` & `feat/TASK-018-phase4-fe` di-push ke GitHub, belum di-merge ke `main`.
+
 ## Bug hunt & Environment Setup (Selesai 2026-11-15)
 
 - **Option A (Smoke Test Prod & Bug Hunt Autopilot):** `PASS` (Dokumentasi di `docs/QA-REPORT-004-prod-smoketest.md`).
@@ -29,7 +37,8 @@ Status per 2026-11-16. Fase 1 + Fase 2 + Fase 3 shipped: FE https://ordertrack-f
 ## Kerjaan fase berikutnya (Fase 3 & SPEC §11)
 
 - [x] **BE Documentation:** Buat Postman Collection (`ordertrack-be.postman_collection.json`) di repo BE untuk kemudahan testing endpoint.
-- Fase 3: master customer/vendor + Quotation CRUD + convert ke SO.
+- [x] Fase 3: master customer/vendor + Quotation CRUD + convert ke SO.
+- Fase 4: SO Core & Procurement (Vendor PO + Goods Receipt) — branch ready, pending merge.
 - Fase 6: upload dokumen (butuh keputusan storage: Vercel Blob vs Cloudinary).
 - Fase 9: notifikasi in-app + ActivityLog.
 - Fase 11: cron reminder (butuh `CRON_SECRET` + perhatian limit free tier).
